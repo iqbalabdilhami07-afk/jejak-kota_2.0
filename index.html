@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#161b30">
+<meta name="description" content="Jejak Kota — pelatih konsistensi berbasis kota 3D dan foto bukti harian.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jejak Kota">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Jejak Kota</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="ph-malam">
+  <!-- Kota 3D -->
+  <div id="gl"></div>
+  <div id="labels"></div>
+  <div id="sky"></div>
+
+  <!-- HUD -->
+  <header id="hud">
+    <div id="mission" class="pill"></div>
+    <div id="clockbox" class="pill"><span id="wx"></span><b id="clock">--:--</b><small id="phase"></small></div>
+  </header>
+  <aside id="side">
+    <button class="tog" data-act="toggle" aria-label="Lipat menu"></button>
+    <div class="items">
+      <button class="ico c-teal" data-act="fit" data-ico="home" aria-label="Pusatkan kota"></button>
+      <button class="ico c-purple" data-act="add" aria-label="Tambah kebiasaan"></button>
+      <button class="ico c-amber" data-act="zin" aria-label="Perbesar"></button>
+      <button class="ico c-green" data-act="zout" aria-label="Perkecil"></button>
+      <button class="ico c-red" data-act="edit" data-ico="trash" aria-label="Mode hapus bangunan"></button>
+      <button class="ico c-amber" data-act="move" aria-label="Mode pindah bangunan"></button>
+      <button class="ico c-pink" data-act="share" data-ico="share" aria-label="Bagikan streak"></button>
+      <button class="ico c-teal" data-act="fitall" data-ico="city" aria-label="Lihat seluruh kota"></button>
+    </div>
+  </aside>
+  <nav id="dock">
+    <div class="navrow">
+      <button data-nav="city" class="on"><i></i><span>Kota</span></button>
+      <button data-nav="gallery"><i></i><span>Galeri</span></button>
+      <button data-nav="jeda"><i></i><span>Jeda</span></button>
+      <button data-nav="settings"><i></i><span>Atur</span></button>
+    </div>
+    <div class="barrow"><span id="summary"></span><button id="quick" data-act="quick"></button></div>
+  </nav>
+
+  <div id="backdrop"></div>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true"></section>
+  <section id="onb" class="screen" hidden></section>
+  <div id="lightbox" hidden></div>
+  <div id="celebrate" hidden></div>
+  <div id="toast" role="status"></div>
+</div>
+<script src="js/logic.js"></script>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script>
+<script type="module">import './js/city3d.js'; import './js/app.js';</script>
+</body>
+</html>
